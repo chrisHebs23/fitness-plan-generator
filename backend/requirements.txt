@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+python-dotenv
+
+# AI / orchestration
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langgraph
+
+# PDF ingestion
+pypdf
+langchain-text-splitters
+
+# Supabase
+supabase
