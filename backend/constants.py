@@ -5,8 +5,6 @@
 EMBEDDING_MODEL = "models/embedding-001"
 EMBEDDING_DIM = 768
 
-# Gemini chat model used by the LangGraph nodes
-CHAT_MODEL = "gemini-1.5-pro"
 
 # Retrieval settings
 TOP_K_CHUNKS = 5

@@ -1,5 +1,5 @@
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 # User input for plan generation
@@ -45,12 +45,26 @@ class Citation(BaseModel):
 
 # Full generated plan
 class GeneratedPlan(BaseModel):
-    user_name: str
-    goals: str
-    fitness_level: str
-    weekly_plan: dict[str, DayPlan]
-    nutrition_plan: NutritionPlan
-    citations: list[Citation]
+    user_name: str = Field(
+        ..., description="Name of the user the plan is generated for"
+    )
+    goals: str = Field(
+        ...,
+        description="Primary fitness goal, e.g. 'muscle gain', 'weight loss', 'endurance'",
+    )
+    fitness_level: str = Field(
+        ...,
+        description="User's current fitness level: 'beginner', 'intermediate', or 'advanced'",
+    )
+    weekly_plan: dict[str, DayPlan] = Field(
+        ..., description="Mapping of weekday name to the day's workout plan"
+    )
+    nutrition_plan: NutritionPlan = Field(
+        ..., description="Daily nutrition guidelines tailored to the user's goals"
+    )
+    citations: list[Citation] = Field(
+        ..., description="Research sources backing the recommendations in the plan"
+    )
 
 
 # What gets stored in Supabase plans table
